@@ -1,47 +1,73 @@
-# Data Jobs Dashboard w/ Power BI
+# Data Jobs Dashboard (Power BI) - course project
 
+A two-page Power BI report on 2024 data-job postings, **built following Luke
+Barousse's Power BI course** with the dataset supplied by that course. The
+data was not collected for this project, and the layout follows the course;
+what it demonstrates is drill-through, slicers, gauges, donuts, a map,
+sparklines and one VAR-based DAX measure.
 
-## Introduction
+> **How this was built:** with AI assistance (Gemini), then audited line by line against the code and data. Claims below describe what the current code actually does, including its limitations.
 
-This dashboard was created for **Job Seekers, Job Transitioners, and Job Swappers** to solve a common problem: information about the data job market is scattered and hard to grasp. Using a real-world dataset of 2024 data science job postings (including titles, salaries, and locations), this project provides a single, easy-to-use interface to explore market trends and compensation.
+## Data and its limits
 
-### Dashboard File
-You can find the file for the dashboard here: [`Data_Jobs_Dashboard.pbix`](Data_Jobs_Dashboard.pbix).  
+- Embedded model: **478,895 postings x 17 columns**, one flat table
+  (`job_postings_flat`), posted dates in 2024, 10 job titles. **No data file
+  is in this repo** and the Power Query source path points at the course
+  dataset location, so the project is not reproducible from GitHub alone.
+- **Salary disclosure caveat (the headline limit): only 20,335 postings
+  (4.2%) disclose a yearly salary and 10,076 (2.1%) an hourly salary;
+  93.6% disclose neither.** Every salary number describes that small,
+  self-selected, US-heavy subset - not the whole market. Median yearly salary
+  among disclosers is $113,250 (card: $113K); median hourly $47.62. Salaries
+  are as posted (predominantly USD); no currency conversion is done.
+- Monthly posting counts fall sharply from September to November 2024
+  (about 50.8k in July to 13.7k in November, back to 30.8k in December).
+  That is almost certainly a data-collection artefact, not a collapse in
+  demand; do not narrate it as a market trend.
+- Power Query does only two things: promote headers and set column types.
+  There is no blank handling, deduplication (179 exact duplicate rows remain),
+  platform-name cleaning ("via LinkedIn" and "LinkedIn" are separate bars) or
+  skills parsing (`job_skills` is stored but never visualised).
 
-## Skills Showcased
+## Report
 
-This project was a journey through key Power BI features. Here's a look at what we mastered:
+- **Page 1:** job-title slicer, drill-through button, KPI cards (job count
+  479K, median yearly/hourly salary, star rating), jobs-over-time line,
+  salary scatter by title, job counts by title, and a title-by-quarter matrix
+  with monthly-count sparklines.
+- **Page 2 (drill-through on job title):** yearly/hourly salary gauges,
+  work-from-home / no-degree-mention / health-insurance donuts, world map,
+  hiring-platform bars, schedule-type treemap.
+- Almost everything is an **implicit measure** (aggregation chosen in the
+  visual well). The one explicit DAX measure is the star rating: it
+  min-max-normalises the median yearly salary between $88,000 (0 stars) and
+  $155,000 (5 stars), clamps to 0-1, rounds to whole stars and builds a
+  star string with `REPT`/`UNICHAR`. The anchors are illustrative, it rates
+  median pay (not job quality), and the card label "Avg. Job Rating" is a
+  misnomer. Four bookmarks exist but no button uses them.
 
--   **⚙️ Data Transformation (ETL) with Power Query:** Cleaned, shaped, and prepared the raw data for analysis by handling blanks, changing data types, and creating new columns.
--   **🧮 Implicit Measures:** Formulated measures to derive key insights and KPIs like `Median Yearly Salary` and `Job Count`.
--   **📊 Core Charts:** Utilized **Column, Bar, Line,** and **Area Charts** to compare job counts and track trends over time.
--   **🗺️ Geospatial Analysis:** Leveraged **Map Charts** to visualize the global distribution of jobs.
--   **🔢 KPI Indicators & Tables:** Used **Cards** to display key metrics and **Tables** to provide granular, sortable data.
--   **🎨 Dashboard Design:** Designed an intuitive and visually appealing layout, exploring both common and uncommon chart types to best tell the data story.
--   **🖱️ Interactive Reporting:**
-    -   **Slicers:** To dynamically filter the report by Job Title.
-    -   **Buttons & Bookmarks:** To create a seamless navigation experience.
-    -   **Drill-Through:** To navigate from a high-level summary to a contextual, detailed view.
----
+## Known flaws
 
-## Dashboard Overview
+Gauge scales are set by outlier min/max disclosed salaries (yearly $15k-$920k
+range), so needles barely move; the scatter mixes yearly and hourly medians
+from disjoint posting subsets (no posting has both); "no degree mention"
+does not mean no degree required; the schedule treemap silently filters to 5
+of 56 schedule values, so its percentages are of that subset; the PBIX is
+20 MB because it embeds the full high-cardinality table.
 
-*This report is split into two distinct pages to provide both a high-level summary and a detailed analysis.*
+## Fixing it
 
-### Page 1: High-Level Market View
+The PBIX binary has not been edited. `docs/corrected-measures.dax` contains
+explicit replacement measures (job count, medians, salary-disclosure rate and
+discloser count to display beside every salary visual, percentile gauge
+bounds, renamed pay-rating measure) plus the Desktop fix list: clean
+platform names, label denominators, remove or wire up the dead bookmarks,
+and add a data dictionary / sample so the project is reproducible.
 
-![Data Jobs Dashboard Page 1](/images/Dashboard_Page_1.png)  
+## Dashboard file
 
-This is your mission control for the data job market. It showcases key KPIs like total job count, median salaries, and top job titles to give you a quick understanding of what's happening in the job market at a glance.
+[`Data_Jobs_Dashboard.pbix`](Data_Jobs_Dashboard.pbix)
 
-### Page 2: Job Title Drill Through
+![Data Jobs Dashboard Page 1](images/Dashboard_Page_1.png)
 
-![Data Jobs Dashboard Page 2](/images/Dashboard_Page_2.png)  
-
-This is the deep-dive page. From the main dashboard, you can drill through to this view to get specific details for a single job title, including salary ranges, work-from-home stats, top hiring platforms, and a global map of job locations.
-
----
-
-## Conclusion
-
-This dashboard showcases how Power BI can transform raw job posting data into a powerful tool for career analysis. It allows users to slice, filter, and drill through data to make informed decisions about their career paths.
+![Data Jobs Dashboard Page 2](images/Dashboard_Page_2.png)

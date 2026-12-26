@@ -1,0 +1,78 @@
+// ============================================================================
+// Data Jobs dashboard - explicit measures to replace implicit aggregations
+// IMPORTANT: Data_Jobs_Dashboard.pbix has NOT been edited. Apply in Power BI
+// Desktop. Built following Luke Barousse's Power BI course; dataset supplied
+// by the course (478,895 postings, 2024; not in this repo).
+//
+// DESKTOP FIX LIST
+// 1. Show Salary Disclosure % and Salary Disclosers (Yearly) beside every
+//    salary visual: only 4.2% of postings disclose a yearly salary, so
+//    medians describe disclosers only.
+// 2. Rename "Avg. Job Rating" card to "Pay Rating (median-based)".
+// 3. Gauge bounds: replace outlier min/max with the percentile measures.
+// 4. Clean job_via in Power Query (strip leading "via ") so LinkedIn is one
+//    bar; document the schedule-type treemap denominator (5 of 56 values).
+// 5. Remove or wire up the four unused bookmarks; add a data dictionary and
+//    a data sample/download link so the project is reproducible.
+// 6. Annotate the Sep-Nov 2024 posting-count dip as a likely collection
+//    artefact on the Jobs Over Time visual.
+// ============================================================================
+
+Job Count =
+COUNTROWS ( job_postings_flat )
+
+Median Yearly Salary (disclosers only) =
+MEDIAN ( job_postings_flat[salary_year_avg] )
+
+Median Hourly Salary (disclosers only) =
+MEDIAN ( job_postings_flat[salary_hour_avg] )
+
+Salary Disclosers (Yearly) =
+COUNT ( job_postings_flat[salary_year_avg] )
+
+Salary Disclosure % (Yearly) =
+DIVIDE ( COUNT ( job_postings_flat[salary_year_avg] ), COUNTROWS ( job_postings_flat ) )
+// Expected overall: about 4.2% (20,335 of 478,895). Format as percent.
+
+Salary Disclosure % (Hourly) =
+DIVIDE ( COUNT ( job_postings_flat[salary_hour_avg] ), COUNTROWS ( job_postings_flat ) )
+// Expected overall: about 2.1% (10,076 of 478,895).
+
+// Gauge bounds from percentiles instead of outlier min/max.
+Yearly Salary p5 =
+PERCENTILE.INC ( job_postings_flat[salary_year_avg], 0.05 )
+
+Yearly Salary p95 =
+PERCENTILE.INC ( job_postings_flat[salary_year_avg], 0.95 )
+
+Hourly Salary p5 =
+PERCENTILE.INC ( job_postings_flat[salary_hour_avg], 0.05 )
+
+Hourly Salary p95 =
+PERCENTILE.INC ( job_postings_flat[salary_hour_avg], 0.95 )
+
+// Renamed star measure. Anchors $88k/$155k are illustrative (roughly the
+// lowest/highest title medians), not a quality standard.
+Pay Rating (median-based) =
+VAR __MAX_NUMBER_OF_STARS = 5
+VAR __MIN_RATED_VALUE = 88000
+VAR __MAX_RATED_VALUE = 155000
+VAR __BASE_VALUE = MEDIAN ( job_postings_flat[salary_year_avg] )
+VAR __NORMALIZED_BASE_VALUE =
+    MIN (
+        MAX (
+            DIVIDE (
+                __BASE_VALUE - __MIN_RATED_VALUE,
+                __MAX_RATED_VALUE - __MIN_RATED_VALUE
+            ),
+            0
+        ),
+        1
+    )
+VAR __STAR_RATING = ROUND ( __NORMALIZED_BASE_VALUE * __MAX_NUMBER_OF_STARS, 0 )
+RETURN
+    IF (
+        NOT ISBLANK ( __BASE_VALUE ),
+        REPT ( UNICHAR ( 9733 ), __STAR_RATING )
+            & REPT ( UNICHAR ( 9734 ), __MAX_NUMBER_OF_STARS - __STAR_RATING )
+    )
