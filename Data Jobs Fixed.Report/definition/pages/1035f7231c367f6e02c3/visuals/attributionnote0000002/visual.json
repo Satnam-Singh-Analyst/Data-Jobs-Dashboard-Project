@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "attributionnote0000002",
+  "position": {
+    "x": 8,
+    "y": 682,
+    "z": 20000,
+    "height": 36,
+    "width": 1264,
+    "tabOrder": 99
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Built following Luke Barousse's Power BI course; dataset supplied with the course (2024 postings). Salary gauges show the median of disclosers only (yearly 4.2% / hourly 2.1% overall; USD as posted), scaled p5–p95 with the mean as target. Schedule % is of all postings for this title, combinations grouped as 'Multiple types'. 'No degree mention' means the posting text did not mention a degree.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#333333"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

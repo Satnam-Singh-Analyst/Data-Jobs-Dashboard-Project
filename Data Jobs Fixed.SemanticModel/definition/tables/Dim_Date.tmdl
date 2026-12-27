@@ -1,0 +1,91 @@
+/// Proper marked date table for 2024 postings, replacing the auto date/time hierarchy.
+table Dim_Date
+	lineageTag: fc212495-221a-476f-bd8f-6526560ad1d5
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: e16417b6-46c1-4c01-b857-9aef2e01fb09
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c7e0201-b524-4c55-98a5-f74355b2ed3b
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column QuarterNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0138b0b7-1825-4a92-9034-f10d54130e45
+		summarizeBy: none
+		sourceColumn: [QuarterNo]
+
+	column Quarter
+		dataType: string
+		lineageTag: b492a7fd-f829-4753-a506-1e3295a850d8
+		summarizeBy: none
+		sourceColumn: [Quarter]
+		sortByColumn: QuarterNo
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1cde5adf-10e0-4779-8e09-40828cc8eb70
+		summarizeBy: none
+		sourceColumn: [MonthNo]
+
+	column Month
+		dataType: string
+		lineageTag: cf97d45f-0bf3-4e9b-91e5-bdb07002f24e
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: f5439633-033f-4a9d-ab42-1c0c686ecbd3
+		summarizeBy: none
+		sourceColumn: [Day]
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: d53720f8-46a6-4d06-af5f-c4223e8034c8
+
+		level Year
+			lineageTag: c8051c12-28e2-4b56-ae19-3ea2d410e4cf
+			column: Year
+
+		level Quarter
+			lineageTag: d96002cd-d3cf-4550-99fb-3abbd6947b01
+			column: Quarter
+
+		level Month
+			lineageTag: 19e06b25-868b-4134-881f-ba9bd5392f81
+			column: Month
+
+		level Day
+			lineageTag: f795d820-d32a-4f77-b383-780626c48327
+			column: Day
+
+	partition Dim_Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2024, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "QuarterNo", INT ( ( MONTH ( [Date] ) + 2 ) / 3 ),
+				    "Quarter", "Q" & INT ( ( MONTH ( [Date] ) + 2 ) / 3 ),
+				    "MonthNo", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMMM" ),
+				    "Day", DAY ( [Date] )
+				)
+
+	annotation PBI_ResultType = Table
+

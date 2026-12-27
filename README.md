@@ -1,73 +1,74 @@
-# Data Jobs Dashboard (Power BI) - course project
+# Data Jobs Dashboard (Course Project)
 
-A two-page Power BI report on 2024 data-job postings, **built following Luke
-Barousse's Power BI course** with the dataset supplied by that course. The
-data was not collected for this project, and the layout follows the course;
-what it demonstrates is drill-through, slicers, gauges, donuts, a map,
-sparklines and one VAR-based DAX measure.
+Power BI dashboard of 2024 data-job postings: posting volume, skills in
+demand, and disclosed salaries by role.
 
-> **How this was built:** with AI assistance (Gemini), then audited line by line against the code and data. Claims below describe what the current code actually does, including its limitations.
+> **Provenance:** built following **Luke Barousse's Power BI course**; the
+> dataset came with the course. It is a learning project, not original
+> data collection. Built with AI assistance (Gemini) for fixes, then
+> audited and corrected. The fixed dashboard is the Power BI Project in
+> `powerbi/Data Jobs Fixed/`; the root `.pbix` and screenshots are pre-fix
+> until regenerated in Power BI Desktop.
 
-## Data and its limits
+## Dashboard
 
-- Embedded model: **478,895 postings x 17 columns**, one flat table
-  (`job_postings_flat`), posted dates in 2024, 10 job titles. **No data file
-  is in this repo** and the Power Query source path points at the course
-  dataset location, so the project is not reproducible from GitHub alone.
-- **Salary disclosure caveat (the headline limit): only 20,335 postings
-  (4.2%) disclose a yearly salary and 10,076 (2.1%) an hourly salary;
-  93.6% disclose neither.** Every salary number describes that small,
-  self-selected, US-heavy subset - not the whole market. Median yearly salary
-  among disclosers is $113,250 (card: $113K); median hourly $47.62. Salaries
-  are as posted (predominantly USD); no currency conversion is done.
-- Monthly posting counts fall sharply from September to November 2024
-  (about 50.8k in July to 13.7k in November, back to 30.8k in December).
-  That is almost certainly a data-collection artefact, not a collapse in
-  demand; do not narrate it as a market trend.
-- Power Query does only two things: promote headers and set column types.
-  There is no blank handling, deduplication (179 exact duplicate rows remain),
-  platform-name cleaning ("via LinkedIn" and "LinkedIn" are separate bars) or
-  skills parsing (`job_skills` is stored but never visualised).
+![Dashboard Preview](/images/Dashboard_Page_1.png)
 
-## Report
+![Dashboard Preview Page 2](/images/Dashboard_Page_2.png)
 
-- **Page 1:** job-title slicer, drill-through button, KPI cards (job count
-  479K, median yearly/hourly salary, star rating), jobs-over-time line,
-  salary scatter by title, job counts by title, and a title-by-quarter matrix
-  with monthly-count sparklines.
-- **Page 2 (drill-through on job title):** yearly/hourly salary gauges,
-  work-from-home / no-degree-mention / health-insurance donuts, world map,
-  hiring-platform bars, schedule-type treemap.
-- Almost everything is an **implicit measure** (aggregation chosen in the
-  visual well). The one explicit DAX measure is the star rating: it
-  min-max-normalises the median yearly salary between $88,000 (0 stars) and
-  $155,000 (5 stars), clamps to 0-1, rounds to whole stars and builds a
-  star string with `REPT`/`UNICHAR`. The anchors are illustrative, it rates
-  median pay (not job quality), and the card label "Avg. Job Rating" is a
-  misnomer. Four bookmarks exist but no button uses them.
+## Question 
 
-## Known flaws
+What do data-job postings actually pay — and how much can you trust the
+salary figures in job-posting data?
 
-Gauge scales are set by outlier min/max disclosed salaries (yearly $15k-$920k
-range), so needles barely move; the scatter mixes yearly and hourly medians
-from disjoint posting subsets (no posting has both); "no degree mention"
-does not mean no degree required; the schedule treemap silently filters to 5
-of 56 schedule values, so its percentages are of that subset; the PBIX is
-20 MB because it embeds the full high-cardinality table.
+## Answer
 
-## Fixing it
+Among the minority that disclose, yearly salaries centre on a median of
+$113,250 USD and hourly rates on $47.62. Data Engineer is the
+largest role (128,994 of 478,895 postings) with a disclosed median of
+$126,268. But only 4.2% of postings disclose a yearly salary and
+2.1% an hourly rate — 93.6% disclose neither — so every salary figure
+describes a self-selected subset, not the market. The apparent Sep–Nov
+2024 collapse in postings is a data-collection artefact, not a hiring
+crash.
+So what: the honest headline is the disclosure rate, not the median.
+Anyone quoting "$113k average data salary" from posting data without the
+4.2% caveat is misleading their audience; salary benchmarking needs a
+source that covers non-disclosers too.
 
-The PBIX binary has not been edited. `docs/corrected-measures.dax` contains
-explicit replacement measures (job count, medians, salary-disclosure rate and
-discloser count to display beside every salary visual, percentile gauge
-bounds, renamed pay-rating measure) plus the Desktop fix list: clean
-platform names, label denominators, remove or wire up the dead bookmarks,
-and add a data dictionary / sample so the project is reproducible.
 
-## Dashboard file
+## Data
 
-[`Data_Jobs_Dashboard.pbix`](Data_Jobs_Dashboard.pbix)
+- **478,895 job postings (2024)**, 10 job titles. Salaries in **USD**.
+- **Only 4.2% of postings disclose a yearly salary** (20,335) and 2.1%
+  an hourly rate (10,076); 93.6% disclose neither. Every salary figure
+  describes that self-selected subset, not the whole market.
+- Posting volume drops sharply Sep–Nov 2024 — a data-collection artefact,
+  not a hiring collapse.
 
-![Data Jobs Dashboard Page 1](images/Dashboard_Page_1.png)
+## Corrected figures
 
-![Data Jobs Dashboard Page 2](images/Dashboard_Page_2.png)
+- Yearly salary (disclosers only): median **$113,250**
+- Hourly rate (disclosers only): median **$47.62**
+- Data Engineer: 128,994 postings; yearly median $126,268 (disclosers)
+- "Pay Rating" is a median-based star rating (formerly mislabelled
+  "Avg. Job Rating" — it was never an average, and it rates pay, not jobs)
+- Gauges use 5th–95th percentile bounds so outliers don't set the scale;
+  all measures are explicit DAX, not implicit aggregations.
+
+## How to run
+
+1. Open `powerbi/Data Jobs Fixed/Data Jobs Fixed.pbip` in Power BI Desktop.
+2. **Transform data → Manage parameters → CsvPath**: set the full path to
+   the included CSV, **without quote marks**. (The included file has all
+   478,895 rows and the 10 columns the visuals use; CsvPath can also point
+   at the original 17-column course file.)
+3. **Home → Refresh** and check the figures above.
+4. **File → Save as → Power BI file (.pbix)**.
+
+## Limitations
+
+- Salary conclusions are limited by 4.2% disclosure; disclosers differ
+  systematically from non-disclosers.
+- 2024 postings only; not a current-market or NZ-specific view.
+- Skills columns exist in the source data but are not analysed here.

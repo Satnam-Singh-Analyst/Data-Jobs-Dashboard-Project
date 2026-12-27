@@ -1,0 +1,219 @@
+/// 2024 data-job postings. Built following Luke Barousse's Power BI course; dataset supplied with the course. Supplied CSV is a slim extract of the embedded data (all 478,895 rows, 10 of 17 columns; unused high-cardinality text dropped). Power Query cleans platform names, groups schedule types and adds Yes/No labels.
+table job_postings_flat
+	lineageTag: 30a6bba7-24da-432c-902e-aadb89a4ff43
+
+	/// One row = one posting (478,895 in the supplied extract).
+	measure 'Job Count' = COUNTROWS ( job_postings_flat )
+		formatString: #,##0
+		lineageTag: 563d9821-970d-4a5f-9105-5341871f0084
+
+	/// Postings disclosing a yearly salary (20,335 overall).
+	measure 'Salary Disclosers (Yearly)' = COUNT ( job_postings_flat[salary_year_avg] )
+		formatString: #,##0
+		lineageTag: f0fb7537-4a1a-4f16-8e44-56ea52bfcf4c
+
+	/// Only about 4.2% disclose a yearly salary; salary stats describe this subset only.
+	measure 'Salary Disclosure % (Yearly)' = DIVIDE ( [Salary Disclosers (Yearly)], [Job Count] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 69f188fa-e9a2-4c08-b9e6-b6175c014aba
+
+	/// Postings disclosing an hourly salary (10,076 overall).
+	measure 'Salary Disclosers (Hourly)' = COUNT ( job_postings_flat[salary_hour_avg] )
+		formatString: #,##0
+		lineageTag: 32c1fc9d-70d2-4d53-b080-d0a3a0bb0a42
+
+	/// Only about 2.1% disclose an hourly salary.
+	measure 'Salary Disclosure % (Hourly)' = DIVIDE ( [Salary Disclosers (Hourly)], [Job Count] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f7c2185a-2caf-4f5a-9d1a-99459ce0a1ff
+
+	/// USD as posted, disclosers only (overall median $113,250). Not NZD, no currency conversion.
+	measure 'Median Yearly Salary (disclosers only)' = MEDIAN ( job_postings_flat[salary_year_avg] )
+		formatString: $#,##0
+		lineageTag: f7df5cd0-e653-4185-b6f7-f74cc0a29c30
+
+	/// USD as posted, disclosers only (overall median $47.62).
+	measure 'Median Hourly Salary (disclosers only)' = MEDIAN ( job_postings_flat[salary_hour_avg] )
+		formatString: $#,##0.00
+		lineageTag: a732ece6-4706-4d44-a097-7dd6f133320f
+
+	/// Mean of disclosers; gauge target. Pulled up by outliers, so shown beside the median.
+	measure 'Average Yearly Salary (disclosers only)' = AVERAGE ( job_postings_flat[salary_year_avg] )
+		formatString: $#,##0
+		lineageTag: 50597d1f-ff62-4476-9088-f03020340271
+
+	/// Mean of disclosers; gauge target.
+	measure 'Average Hourly Salary (disclosers only)' = AVERAGE ( job_postings_flat[salary_hour_avg] )
+		formatString: $#,##0.00
+		lineageTag: a9d56b5f-d71e-42dc-a6ff-cad08ae56bd4
+
+	/// Gauge minimum: 5th percentile of disclosers, replacing the outlier minimum.
+	measure 'Yearly Salary p5 (disclosers only)' = PERCENTILE.INC ( job_postings_flat[salary_year_avg], 0.05 )
+		formatString: $#,##0
+		lineageTag: 67192492-b7b4-4b3e-aa85-cb907758bf19
+
+	/// Gauge maximum: 95th percentile of disclosers, replacing the outlier maximum.
+	measure 'Yearly Salary p95 (disclosers only)' = PERCENTILE.INC ( job_postings_flat[salary_year_avg], 0.95 )
+		formatString: $#,##0
+		lineageTag: 346760ed-9fc2-4527-83a4-d397f7f5a742
+
+	/// Gauge minimum: 5th percentile of disclosers.
+	measure 'Hourly Salary p5 (disclosers only)' = PERCENTILE.INC ( job_postings_flat[salary_hour_avg], 0.05 )
+		formatString: $#,##0.00
+		lineageTag: cae3a4c0-9353-4b4a-a820-ca4d9e1665d9
+
+	/// Gauge maximum: 95th percentile of disclosers.
+	measure 'Hourly Salary p95 (disclosers only)' = PERCENTILE.INC ( job_postings_flat[salary_hour_avg], 0.95 )
+		formatString: $#,##0.00
+		lineageTag: fd745db2-ec22-4360-aac5-0585d793df31
+
+	/// Share of all postings in context; schedule combinations are grouped, nothing is filtered out.
+	measure '% of Jobs' = DIVIDE ( [Job Count], CALCULATE ( [Job Count], REMOVEFILTERS ( job_postings_flat[job_schedule_group] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c6a8622c-9e0d-45d7-948c-d1a8212fe3a0
+
+	/// Drill-through page title; replaces the old MIN(job_title_short) trick.
+	measure 'Selected Job Title' = SELECTEDVALUE ( job_postings_flat[job_title_short], "Select a job title" )
+		lineageTag: 120b30dc-6fec-40e0-abae-abaeab019044
+
+	/// Median-pay star rating (renamed from 'Avg. Job Rating': it is median-based and rates pay, not job quality). $88k/$155k anchors are illustrative, roughly the lowest/highest title medians.
+	measure 'Pay Rating (median-based)' =
+			VAR __MAX_NUMBER_OF_STARS = 5
+			VAR __MIN_RATED_VALUE = 88000
+			VAR __MAX_RATED_VALUE = 155000
+			VAR __BASE_VALUE = MEDIAN ( job_postings_flat[salary_year_avg] )
+			VAR __NORMALIZED_BASE_VALUE =
+			    MIN (
+			        MAX (
+			            DIVIDE (
+			                __BASE_VALUE - __MIN_RATED_VALUE,
+			                __MAX_RATED_VALUE - __MIN_RATED_VALUE
+			            ),
+			            0
+			        ),
+			        1
+			    )
+			VAR __STAR_RATING = ROUND ( __NORMALIZED_BASE_VALUE * __MAX_NUMBER_OF_STARS, 0 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( __BASE_VALUE ),
+			        REPT ( UNICHAR ( 9733 ), __STAR_RATING )
+			            & REPT ( UNICHAR ( 9734 ), __MAX_NUMBER_OF_STARS - __STAR_RATING )
+			    )
+		lineageTag: dc8157bd-f281-418e-9981-7f12e6cbd6dd
+
+	column job_title_short
+		dataType: string
+		lineageTag: fd94db7c-7cf6-41c1-ba70-f88172add664
+		summarizeBy: none
+		sourceColumn: job_title_short
+
+	column job_via
+		dataType: string
+		lineageTag: f6ebfb2d-189b-493a-bc46-831e758ad467
+		summarizeBy: none
+		sourceColumn: job_via
+
+	column job_schedule_type
+		dataType: string
+		lineageTag: 788e403f-2289-4e19-8751-5fe267996691
+		summarizeBy: none
+		sourceColumn: job_schedule_type
+
+	column job_schedule_group
+		dataType: string
+		lineageTag: fb92d84e-922f-4edb-81fd-db5e51aec819
+		summarizeBy: none
+		sourceColumn: job_schedule_group
+
+	column job_work_from_home
+		dataType: boolean
+		isHidden
+		lineageTag: bb014b3e-b02c-49cc-b3ae-bab4abf8168e
+		summarizeBy: none
+		sourceColumn: job_work_from_home
+
+	column job_work_from_home_label
+		dataType: string
+		lineageTag: c7805b8b-8c03-4ee9-b678-d58631ffac9a
+		summarizeBy: none
+		sourceColumn: job_work_from_home_label
+
+	column job_posted_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 167d5711-8933-4f8c-8870-0898f0639faf
+		summarizeBy: none
+		sourceColumn: job_posted_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column job_no_degree_mention
+		dataType: boolean
+		isHidden
+		lineageTag: 16914a57-c85d-4d8e-ac4e-1bfcfd9417b6
+		summarizeBy: none
+		sourceColumn: job_no_degree_mention
+
+	column job_no_degree_mention_label
+		dataType: string
+		lineageTag: 054b5b8b-9e6f-4764-b978-9329d33fd406
+		summarizeBy: none
+		sourceColumn: job_no_degree_mention_label
+
+	column job_health_insurance
+		dataType: boolean
+		isHidden
+		lineageTag: 644a1869-460f-4fd7-8b89-d93c794b8b70
+		summarizeBy: none
+		sourceColumn: job_health_insurance
+
+	column job_health_insurance_label
+		dataType: string
+		lineageTag: ba75e8bf-f18b-49fe-87a9-868a39a5b854
+		summarizeBy: none
+		sourceColumn: job_health_insurance_label
+
+	column job_country
+		dataType: string
+		lineageTag: 95e5dcc2-7b82-4949-bf22-f1ffbcf9706d
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: job_country
+
+	column salary_year_avg
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: f5cf7c57-1d38-4318-93f6-3cf42595c417
+		summarizeBy: none
+		sourceColumn: salary_year_avg
+
+	column salary_hour_avg
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 214da68d-c2f8-4be8-9b3d-0ad482b42c13
+		summarizeBy: none
+		sourceColumn: salary_hour_avg
+
+	partition job_postings_flat = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvPath), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"job_title_short", "job_via", "job_schedule_type", "job_work_from_home", "job_posted_date", "job_no_degree_mention", "job_health_insurance", "job_country", "salary_year_avg", "salary_hour_avg"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"job_title_short", type text}, {"job_via", type text}, {"job_schedule_type", type text}, {"job_country", type text}, {"salary_year_avg", Int64.Type}, {"salary_hour_avg", type number}}),
+				    Dates = Table.TransformColumns(Typed, {{"job_posted_date", each if _ = null then null else try Date.FromText(Text.BeforeDelimiter(Text.From(_), " ")) otherwise Date.From(_), type date}}),
+				    Bools = Table.TransformColumns(Dates, {{"job_work_from_home", each Text.Lower(Text.From(_)) = "true", type logical}, {"job_no_degree_mention", each Text.Lower(Text.From(_)) = "true", type logical}, {"job_health_insurance", each Text.Lower(Text.From(_)) = "true", type logical}}),
+				    CleanVia = Table.TransformColumns(Bools, {{"job_via", each if _ = null then null else let t = Text.Trim(_) in if Text.StartsWith(t, "via ") then Text.Trim(Text.Middle(t, 4)) else t, type text}}),
+				    ScheduleGroup = Table.AddColumn(CleanVia, "job_schedule_group", each if [job_schedule_type] = null or Text.Trim([job_schedule_type]) = "" then "(blank / not stated)" else if Text.Contains([job_schedule_type], " and ") then "Multiple types" else [job_schedule_type], type text),
+				    WfhLabel = Table.AddColumn(ScheduleGroup, "job_work_from_home_label", each if [job_work_from_home] then "Yes" else "No", type text),
+				    DegreeLabel = Table.AddColumn(WfhLabel, "job_no_degree_mention_label", each if [job_no_degree_mention] then "Yes" else "No", type text),
+				    HealthLabel = Table.AddColumn(DegreeLabel, "job_health_insurance_label", each if [job_health_insurance] then "Yes" else "No", type text)
+				in
+				    HealthLabel
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

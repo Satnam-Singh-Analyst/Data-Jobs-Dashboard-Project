@@ -1,0 +1,4 @@
+relationship f7bbcd9a-2403-4393-9d63-013a807ef639
+	fromColumn: job_postings_flat.job_posted_date
+	toColumn: Dim_Date.Date
+

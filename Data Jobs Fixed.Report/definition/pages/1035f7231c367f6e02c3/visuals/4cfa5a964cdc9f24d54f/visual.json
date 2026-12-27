@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4cfa5a964cdc9f24d54f",
+  "position": {
+    "x": 14.30167597765363,
+    "y": 134.67411545623835,
+    "z": 3000,
+    "height": 145.40037243947859,
+    "width": 274.11545623836128,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "gauge",
+    "query": {
+      "queryState": {
+        "MaxValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "job_postings_flat"
+                    }
+                  },
+                  "Property": "Yearly Salary p95 (disclosers only)"
+                }
+              },
+              "queryRef": "job_postings_flat.Yearly Salary p95 (disclosers only)",
+              "nativeQueryRef": "Yearly Salary p95 (gauge max)",
+              "displayName": "Yearly Salary p95 (gauge max)"
+            }
+          ]
+        },
+        "MinValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "job_postings_flat"
+                    }
+                  },
+                  "Property": "Yearly Salary p5 (disclosers only)"
+                }
+              },
+              "queryRef": "job_postings_flat.Yearly Salary p5 (disclosers only)",
+              "nativeQueryRef": "Yearly Salary p5 (gauge min)",
+              "displayName": "Yearly Salary p5 (gauge min)"
+            }
+          ]
+        },
+        "TargetValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "job_postings_flat"
+                    }
+                  },
+                  "Property": "Average Yearly Salary (disclosers only)"
+                }
+              },
+              "queryRef": "job_postings_flat.Average Yearly Salary (disclosers only)",
+              "nativeQueryRef": "Average Yearly Salary (target, disclosers only)",
+              "displayName": "Average Yearly Salary (target, disclosers only)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "job_postings_flat"
+                    }
+                  },
+                  "Property": "Median Yearly Salary (disclosers only)"
+                }
+              },
+              "queryRef": "job_postings_flat.Median Yearly Salary (disclosers only)",
+              "nativeQueryRef": "Median Yearly Salary — disclosers only (4.2%)",
+              "displayName": "Median Yearly Salary — disclosers only (4.2%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "job_postings_flat"
+                  }
+                },
+                "Property": "Median Yearly Salary (disclosers only)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "target": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Yearly Salary (USD, disclosers only; scale p5–p95)'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading2'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.6
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

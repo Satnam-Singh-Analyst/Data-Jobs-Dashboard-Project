@@ -1,0 +1,8 @@
+/// Full Windows path to job_postings_flat.csv supplied in this zip (or the original 17-column course file - extra columns are ignored). Edit in Transform data > Manage parameters. Paste the path WITHOUT quotes.
+expression CsvPath = "C:\Users\singh\OneDrive\Desktop\Job Crack Plan\Projects\Data-Jobs-Dashboard-Project\job_postings_flat.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f38e5eab-ea49-4250-9d62-8b1c9e9c90ea
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

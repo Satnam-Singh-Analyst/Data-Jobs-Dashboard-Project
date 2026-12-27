@@ -1,0 +1,554 @@
+cultureInfo en-NZ
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "job_postings_flat.job_title_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_title_short"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Job Title": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Job Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Job Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.median_yearly_salary_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Median Yearly Salary (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Salary Median (disclosers)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median Yearly Salary — disclosers only (4.2%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Yearly Median USD (disclosers)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median Yearly Salary (disclosers only)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.median_hourly_salary_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Median Hourly Salary (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hourly Median (disclosers)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median Hourly Salary — disclosers only (2.1%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Hourly Median USD (disclosers)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.salary_disclosure__yearly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Salary Disclosure % (Yearly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yearly Salary Disclosure %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Salary Disclosure % (Yearly)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.pay_rating_medianbased": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Pay Rating (median-based)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pay Rating (median-based)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.salary_disclosers_yearly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Salary Disclosers (Yearly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Salary Disclosers (Yearly)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.salary_disclosers_hourly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Salary Disclosers (Hourly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Salary Disclosers (Hourly)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.salary_disclosure__hourly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Salary Disclosure % (Hourly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Salary Disclosure % (Hourly)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.hourly_salary_p95_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Hourly Salary p95 (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hourly Salary p95 (gauge max)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.hourly_salary_p5_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Hourly Salary p5 (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hourly Salary p5 (gauge min)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.average_hourly_salary_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Average Hourly Salary (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average Hourly Salary (target, disclosers only)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_no_degree_mention_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_no_degree_mention_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No Degree Mention": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_country": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_country"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.yearly_salary_p95_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Yearly Salary p95 (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yearly Salary p95 (gauge max)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.yearly_salary_p5_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Yearly Salary p5 (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yearly Salary p5 (gauge min)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.average_yearly_salary_disclosers_only": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Average Yearly Salary (disclosers only)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average Yearly Salary (target, disclosers only)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_work_from_home_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_work_from_home_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Work from Home": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_schedule_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_schedule_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Schedule Type (grouped)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.of_jobs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "% of Jobs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Percent of Jobs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.selected_job_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "Selected Job Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Job Title Drill Through": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_health_insurance_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_health_insurance_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Health Insurance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "job_postings_flat.job_via": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "job_postings_flat",
+			          "ConceptualProperty": "job_via"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Platform": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

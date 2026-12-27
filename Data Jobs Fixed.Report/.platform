@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Data Jobs Fixed"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2f4b16a2-99b5-4dff-a2d6-b84626e85976"
+  }
+}
