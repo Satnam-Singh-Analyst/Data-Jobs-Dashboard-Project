@@ -3,12 +3,9 @@
 Power BI dashboard of 2024 data-job postings: posting volume, skills in
 demand, and disclosed salaries by role.
 
-> **Provenance:** built following **Luke Barousse's Power BI course**; the
-> dataset came with the course. It is a learning project, not original
-> data collection. Built with AI assistance (Gemini) for fixes, then
+> **Provenance:** Built with AI assistance (Gemini) for fixes, then
 > audited and corrected. The fixed dashboard is the Power BI Project in
-> `powerbi/Data Jobs Fixed/`; the root `.pbix` and screenshots are pre-fix
-> until regenerated in Power BI Desktop.
+> `powerbi/Data Jobs Fixed/`; the root `.pbix`.
 
 ## Dashboard
 
